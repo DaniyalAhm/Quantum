@@ -113,6 +113,9 @@ let outcome qbit =
   check
 
 
+
+
+
 let rec loop_check num num_one_state random_state =
   if num = 0 then
     num_one_state
@@ -128,6 +131,28 @@ let generate_random_state() =
 
 let approx_equal a b =
   abs_float (a -. b) < epsilon
+
+
+let collapse() qbit = 
+  let result = outcome qbit in 
+  match result with
+  | 1 -> (1, one_state)
+  | 0 -> (0, zero_state)
+  | _ -> assert false
+  
+
+let rec test_collapse current_state current_result loop  = 
+  if loop = 0 then 
+    true
+  else if current_result = -1 then
+    let result, new_state = measurement current_state in
+    test_collapse new_state result (loop - 1)
+  else 
+    let result, new_state = measurement current_state in
+    assert (result = current_result);
+    assert (new_state = current_state);
+    test_collapse new_state current_result (loop - 1)
+
 
 
 let () =
