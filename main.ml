@@ -12,6 +12,16 @@ type qubit = {
     beta : Complex.t;
 }
 
+
+
+type matrix = {
+  scaler:Complex.t;
+    a : Complex.t;
+    b : Complex.t;
+    c : Complex.t;
+    d : Complex.t;
+}
+
 let zero_state : qubit = {
   alpha = { Complex.re = 1.0; im = 0.0 };
   beta  = { Complex.re = 0.0; im = 0.0 };
@@ -141,6 +151,9 @@ let collapse() qbit =
   | _ -> assert false
   
 
+
+
+
 let rec test_collapse current_state current_result loop  = 
   if loop = 0 then 
     true
@@ -152,6 +165,18 @@ let rec test_collapse current_state current_result loop  =
     assert (result = current_result);
     assert (new_state = current_state);
     test_collapse new_state current_result (loop - 1)
+
+
+let hadamard_gate = {
+scaler ={ Complex.re = s; im = 0.0 };
+a= { Complex.re = 1.0; im = 0.0 };
+
+b={ Complex.re = 1.0 ; im = 0.0 };
+c={ Complex.re = 1.0 ; im = 0.0 };
+d={ Complex.re = -1.0; im = 0.0 }; }
+
+
+
 
 
 
@@ -248,6 +273,8 @@ let () =
   (* ========================================== *)
 
   let random_state = generate_random_state () in
+
+  
   assert (is_normalized random_state);
 
   assert (
